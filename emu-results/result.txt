@@ -1,0 +1,30 @@
+=== emu-test start 2026-12-24T16:10:46Z ===
+List of devices attached
+emulator-5554	device
+
+ro.build.version.release=14
+ro.build.version.sdk=34
+ro.product.cpu.abi=x86_64
+ro.product.model=sdk_gphone64_x86_64
+sys.boot_completed=1
+Physical size: 320x640
+Physical density: 160
+APK=emu-app/app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 7845 Dec 24 16:09 emu-app/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
+install_seconds=1
+Starting: Intent { cmp=com.example.emutap/.MainActivity }
+-rw-r--r-- 1 runner runner 15139 Dec 24 16:10 emu-results/emu-tap-before.png
+/sdcard/ui-before.xml: 1 file pulled, 0 skipped. 0.1 MB/s (2774 bytes in 0.045s)
+text="Count: 0"
+tap_target=160,406
+tap 1 done
+tap 2 done
+tap 3 done
+tap_seconds=3
+-rw-r--r-- 1 runner runner 15711 Dec 24 16:11 emu-results/emu-tap-after.png
+/sdcard/ui-after.xml: 1 file pulled, 0 skipped. 4.6 MB/s (2774 bytes in 0.001s)
+text="Count: 3"
+RESULT=PASS counter reached 3 after 3 taps
+=== emu-test end 2026-12-24T16:11:02Z ===
