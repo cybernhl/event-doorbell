@@ -41,6 +41,10 @@ def on_connect(client, userdata, flags, reason_code, properties=None):
     sd_notify("READY=1")
 
 
+def on_disconnect(client, userdata, flags, reason_code, properties=None):
+    print(f"disconnected rc={reason_code}", flush=True)
+
+
 def on_message(client, userdata, msg):
     try:
         ping = verify_ping(CFG["ping_secret"], msg.payload.decode())
@@ -60,6 +64,7 @@ def main():
     )
     client.tls_set()
     client.on_connect = on_connect
+    client.on_disconnect = on_disconnect
     client.on_message = on_message
     client.reconnect_delay_set(min_delay=5, max_delay=120)
     # Direct-TCP approval on Muse may hold the first connection a while;
