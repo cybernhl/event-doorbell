@@ -28,15 +28,16 @@
 - 閉環規則寫入 hook 指示：不顯示 ≠ 不處理；每張加密 task 必須
   解密、執行或路由到所屬聊天室、並以加密 outbox 留言 ack；
   worker 無法路由時摘要必須附完整解密內容並標 ACTION REQUIRED。
-- 兜底檢查：hook 每 5 分鐘抓 event-doorbell 與 apatch 的公開
-  issues 頁面比對最大 issue 編號，新 issue 即使 ping 遺失也會喚醒。
+- 每日稽核（Sit 指定，取代高頻輪詢兜底）：每天 23:59 Asia/Taipei
+  檢查 event-doorbell/apatch 是否有漏處理 task；發現有漏的，補處理
+  並寫詳細檢討報告，區分判斷/理解錯誤與環節故障。
 - replay 擋下時必須回收內容並確認是否真的執行+ack。
 - #4 已合併到 Moto 聊天室處理（boot.img 同一連結），#4/#5 均已
   補加密回覆。
 
 ## 驗證
 
-- hook dry-run 通過（silent、無誤報）。
+- 每日 23:59 稽核排程已建立（event-doorbell-daily-missed-check）。
 - outbox 回覆 workflow delivered（留言已貼上）。
-- 後續以真實新 task 驗證：ping 路徑與兜底路徑各至少一次
-  在所屬聊天室執行並收到加密 ack，才算閉環成立。
+- 後續以真實新 task 驗證 ping 路徑在所屬聊天室執行並收到加密 ack；
+  每日稽核若發現漏處理，檢討報告為驗收依據。
