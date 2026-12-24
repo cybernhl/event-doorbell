@@ -6,7 +6,9 @@ Run under systemd (see DESIGN.md) with the venv python:
 """
 import json
 import os
+import socket
 import threading
+import time
 
 import paho.mqtt.client as mqtt
 
@@ -18,9 +20,25 @@ os.makedirs(os.path.dirname(QUEUE), exist_ok=True)
 LOCK = threading.Lock()
 
 
+def sd_notify(state):
+    """systemd watchdog heartbeat; no-op outside systemd."""
+    addr = os.environ.get("NOTIFY_SOCKET")
+    if not addr:
+        return
+    if addr.startswith("@"):
+        addr = "\0" + addr[1:]
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+            s.connect(addr)
+            s.sendall(state.encode())
+    except OSError:
+        pass
+
+
 def on_connect(client, userdata, flags, reason_code, properties=None):
     print(f"connected rc={reason_code}", flush=True)
     client.subscribe(CFG["topic"], qos=1)
+    sd_notify("READY=1")
 
 
 def on_message(client, userdata, msg):
@@ -48,7 +66,12 @@ def main():
     # paho's default 5s connect timeout is too short for that.
     client._connect_timeout = 120
     client.connect_async(CFG["broker"], int(CFG["port"]), keepalive=60)
-    client.loop_forever(retry_first_connection=True)
+    client.loop_start()
+    # Watchdog heartbeat: if this process hangs, systemd (WatchdogSec)
+    # kills and restarts it. Restart=always covers crashes.
+    while True:
+        sd_notify("WATCHDOG=1")
+        time.sleep(10)
 
 
 if __name__ == "__main__":
