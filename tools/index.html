@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse 加密任務工具</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6}
+  textarea,input,select{width:100%;box-sizing:border-box;padding:8px;margin:4px 0 12px;font:inherit}
+  textarea{min-height:120px}
+  button{padding:8px 16px;margin:0 8px 12px 0;font:inherit;cursor:pointer}
+  .note{background:#fff8e1;border:1px solid #e0c36a;padding:10px 14px;border-radius:8px}
+  label{font-weight:600}
+</style>
+</head>
+<body>
+<h1>Muse 加密任務工具</h1>
+<p class="note">全部在本機瀏覽器運算（WebCrypto AES-256-GCM），鑰匙與明文不會傳送到任何伺服器。
+鑰匙不要寫進 repo 程式碼；部署成 GitHub Pages 時，頁面本身不含鑰匙，開頁後自己貼上。</p>
+
+<label>共用鑰匙（base64，32 bytes）</label>
+<input id="key" type="password" autocomplete="off" placeholder="貼上鑰匙">
+<label style="font-weight:400"><input id="remember" type="checkbox" style="width:auto"> 記住鑰匙（存這台裝置的 localStorage）</label>
+<br>
+<button id="genkey">產生新鑰匙</button>
+
+<h2>加密（下指令／回覆授權）</h2>
+<label>種類</label>
+<select id="kind">
+  <option value="task">task（下指令）</option>
+  <option value="auth-response">auth-response（回覆授權）</option>
+  <option value="reply">reply（一般回覆）</option>
+</select>
+<label>內容</label>
+<textarea id="body" placeholder="要 Muse 做的事情…"></textarea>
+<button id="encrypt">加密</button>
+<label>結果（貼到 issue 內文；標題建議用下方 task 標題）</label>
+<input id="title" readonly>
+<textarea id="out" readonly></textarea>
+<button id="copy">複製密文</button>
+
+<h2>解密（看 Muse 的回報／授權請求）</h2>
+<label>貼上含 BEGIN/END MUSE TASK 的文字</label>
+<textarea id="wire"></textarea>
+<button id="decrypt">解密</button>
+<textarea id="plain" readonly></textarea>
+
+<script>
+const AAD = new TextEncoder().encode("muse-task-v1");
+const $ = id => document.getElementById(id);
+const b64enc = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const b64dec = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+
+if (localStorage.getItem("muse-task-key")) {
+  $("key").value = localStorage.getItem("muse-task-key");
+  $("remember").checked = true;
+}
+$("remember").onchange = () => {
+  if ($("remember").checked) localStorage.setItem("muse-task-key", $("key").value.trim());
+  else localStorage.removeItem("muse-task-key");
+};
+$("key").onchange = () => { if ($("remember").checked) localStorage.setItem("muse-task-key", $("key").value.trim()); };
+$("genkey").onclick = () => {
+  $("key").value = b64enc(crypto.getRandomValues(new Uint8Array(32)));
+  $("key").type = "text";
+  alert("新鑰匙已產生，請同時交給 Muse 更新，舊鑰匙加密的內容將無法解密。");
+};
+async function importKey() {
+  const raw = b64dec($("key").value);
+  if (raw.length !== 32) throw new Error("鑰匙必須是 base64 的 32 bytes");
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+$("encrypt").onclick = async () => {
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const id = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
+    const plain = new TextEncoder().encode(JSON.stringify({
+      v: 1, id, ts: now, exp: now + 7 * 86400, kind: $("kind").value, body: $("body").value
+    }));
+    const nonce = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({name: "AES-GCM", iv: nonce, additionalData: AAD}, await importKey(), plain);
+    const wire = new Uint8Array(12 + ct.byteLength);
+    wire.set(nonce); wire.set(new Uint8Array(ct), 12);
+    const b64 = b64enc(wire).replace(/(.{64})/g, "$1\n");
+    $("out").value = "-----BEGIN MUSE TASK-----\n" + b64 + "\n-----END MUSE TASK-----";
+    $("title").value = "task-" + id.slice(0, 8);
+  } catch (e) { alert("加密失敗：" + e.message); }
+};
+$("copy").onclick = () => navigator.clipboard.writeText($("out").value);
+$("decrypt").onclick = async () => {
+  try {
+    const m = $("wire").value.match(/-----BEGIN MUSE TASK-----([\s\S]*?)-----END MUSE TASK-----/);
+    if (!m) throw new Error("找不到 BEGIN/END MUSE TASK 區塊");
+    const raw = b64dec(m[1].replace(/\s/g, ""));
+    const plain = await crypto.subtle.decrypt(
+      {name: "AES-GCM", iv: raw.slice(0, 12), additionalData: AAD}, await importKey(), raw.slice(12));
+    const task = JSON.parse(new TextDecoder().decode(plain));
+    const exp = new Date(task.exp * 1000).toLocaleString();
+    $("plain").value = `[${task.kind}] id=${task.id} 有效期限=${exp}\n\n${task.body}`;
+  } catch (e) { alert("解密失敗（鑰匙錯誤或內容被竄改）：" + e.message); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# 土法雙向回覆：Muse 用 deploy key 把回覆檔 push 到 muse-outbox 分支，
+# 這個 workflow 用內建 GITHUB_TOKEN 把內容貼成 issue 留言。
+# 放置位置：目標 repo 的 muse-outbox 分支 .github/workflows/muse-reply.yml
+# （workflow 檔案必須存在於被 push 的分支才會觸發；放在專用分支可避免
+#   每次回覆都觸發 master 的 CI。）
+# 回覆檔格式：outbox/<issue-number>-<task-id>.md，內容就是要貼的留言
+# （加密任務回報請貼 BEGIN/END MUSE TASK 密文區塊）。
+name: muse-reply
+on:
+  push:
+    branches: [muse-outbox]
+    paths: ['outbox/*.md']
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post outbox files as issue comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for f in outbox/*.md; do
+            base=$(basename "$f" .md)
+            issue="${base%%-*}"
+            echo "posting $f to issue #$issue"
+            gh issue comment "$issue" --body-file "$f"
+            git rm -q "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "outbox: delivered"
+            git push
+          fi
