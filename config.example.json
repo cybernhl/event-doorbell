@@ -1,0 +1,8 @@
+{
+  "broker": "broker.emqx.io",
+  "port": 8883,
+  "topic": "m/v1/REPLACE_WITH_128BIT_RANDOM/e",
+  "client_id": "REPLACE_WITH_UNIQUE_CLIENT_ID",
+  "ping_secret": "REPLACE_WITH_RANDOM_SECRET",
+  "queue": "/home/hatch/hooks/state/github-mqtt-ping/queue.jsonl"
+}

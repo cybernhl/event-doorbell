@@ -1,0 +1,14 @@
+[Unit]
+Description=Muse GitHub MQTT ping subscriber (public broker)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/github-mqtt-ping
+ExecStart=/home/hatch/workspace/github-mqtt-ping/.venv/bin/python /home/hatch/workspace/github-mqtt-ping/subscriber.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

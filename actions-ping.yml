@@ -1,0 +1,66 @@
+# Put in a repo at .github/workflows/muse-ping.yml
+# Repo secrets needed (Settings -> Secrets and variables -> Actions):
+#   MUSE_MQTT_TOPIC       random topic from Muse's config
+#   MUSE_MQTT_PING_SECRET HMAC secret from Muse's config
+# Publishes a signed ping to the public EMQX broker; Muse's subscriber
+# wakes up and verifies the real state on GitHub.
+name: muse-ping
+on:
+  push:
+  create:
+  delete:
+  pull_request:
+    types: [opened, reopened, closed, review_requested]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, reopened]
+  issue_comment:
+    types: [created]
+  workflow_run:
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    # workflow_run also fires for this workflow itself; skip it to avoid a loop.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.name != 'muse-ping'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish MQTT ping
+        env:
+          TOPIC: ${{ secrets.MUSE_MQTT_TOPIC }}
+          SECRET: ${{ secrets.MUSE_MQTT_PING_SECRET }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          pip install -q paho-mqtt
+          python3 - <<'PY'
+          import hashlib, hmac, json, os, sys, time
+          if not os.environ.get("TOPIC") or not os.environ.get("SECRET"):
+              # Fork PRs and repos without the secrets: skip, don't fail red.
+              print("ping skipped: secrets not available")
+              sys.exit(0)
+          import paho.mqtt.client as mqtt
+          ts = int(time.time())
+          repo, event = os.environ["REPO"], os.environ["EVENT"]
+          sig = hmac.new(os.environ["SECRET"].encode(),
+                         f"{ts}.{repo}.{event}".encode(),
+                         hashlib.sha256).hexdigest()
+          payload = json.dumps({"v": 1, "ts": ts, "repo": repo,
+                                "event": event, "sig": sig})
+          # Unique client_id per run: a shared id makes concurrent runs
+          # from different repos kick each other off the broker.
+          cid = f"muse-ping-{os.environ['RUN_ID']}-{os.environ['RUN_ATTEMPT']}"
+          c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=cid)
+          c.tls_set()
+          c.connect("broker.emqx.io", 8883, 30)
+          c.loop_start()
+          c.publish(os.environ["TOPIC"], payload, qos=1).wait_for_publish(15)
+          c.loop_stop()
+          print("ping sent", repo, event)
+          PY
