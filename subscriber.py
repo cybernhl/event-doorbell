@@ -66,16 +66,32 @@ def main():
     client.on_connect = on_connect
     client.on_disconnect = on_disconnect
     client.on_message = on_message
-    client.reconnect_delay_set(min_delay=5, max_delay=120)
+    # EMQX public broker keeps a persistent session only ~5 minutes after
+    # disconnect; queued QoS1 pings die with it. Every retry delay here is
+    # spent from that budget, so keep them short.
+    client.reconnect_delay_set(min_delay=2, max_delay=15)
     # Direct-TCP approval on Muse may hold the first connection a while;
     # paho's default 5s connect timeout is too short for that.
     client._connect_timeout = 120
-    client.connect_async(CFG["broker"], int(CFG["port"]), keepalive=60)
+    client.connect_async(CFG["broker"], int(CFG["port"]), keepalive=30)
     client.loop_start()
     # Watchdog heartbeat: if this process hangs, systemd (WatchdogSec)
     # kills and restarts it. Restart=always covers crashes.
+    # If paho stays disconnected >90s despite auto-reconnect, exit and let
+    # systemd start a fresh process instead of sitting in a dead loop.
+    started = time.time()
+    disconnected_since = None
     while True:
         sd_notify("WATCHDOG=1")
+        if client.is_connected():
+            disconnected_since = None
+        elif time.time() - started < 150:
+            pass  # first connect may be held by TCP approval; grace period
+        elif disconnected_since is None:
+            disconnected_since = time.time()
+        elif time.time() - disconnected_since > 90:
+            print("disconnected >90s, exiting for systemd restart", flush=True)
+            raise SystemExit(1)
         time.sleep(10)
 
 
