@@ -17,8 +17,10 @@ on:
     types: [opened, reopened]
   issue_comment:
     types: [created]
-  workflow_run:
-    types: [completed]
+  # workflow_run needs the workflow names to watch; fill in yours:
+  # workflow_run:
+  #   workflows: ['Your CI workflow name']
+  #   types: [completed]
 
 permissions:
   contents: read
