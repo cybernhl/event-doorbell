@@ -1,0 +1,940 @@
+{
+  "package_name": "com.example.inspectordemo",
+  "pid": 2566,
+  "screen_width": 320,
+  "screen_height": 640,
+  "density": 1.0,
+  "read_only_mode": false,
+  "dirty_node_ids": [],
+  "windows": [
+    {
+      "window_id": 1,
+      "kind": "Activity",
+      "title": "com.example.inspectordemo.MainActivity",
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 320,
+        "bottom": 640
+      },
+      "root": {
+        "node_id": 1,
+        "kind": "XmlView",
+        "class_name": "com.android.internal.policy.DecorView",
+        "simple_name": "DecorView",
+        "res_id_name": null,
+        "source_layout_res": null,
+        "fragment_name": null,
+        "compose_source": null,
+        "text_preview": null,
+        "content_desc": null,
+        "transparent_bg": false,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 320,
+          "bottom": 640
+        },
+        "visible": true,
+        "properties": [],
+        "children": [
+          {
+            "node_id": 2,
+            "kind": "XmlView",
+            "class_name": "android.widget.LinearLayout",
+            "simple_name": "LinearLayout",
+            "res_id_name": null,
+            "source_layout_res": "android:screen_simple",
+            "fragment_name": null,
+            "compose_source": null,
+            "text_preview": null,
+            "content_desc": null,
+            "transparent_bg": false,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 320,
+              "bottom": 640
+            },
+            "visible": true,
+            "properties": [],
+            "children": [
+              {
+                "node_id": 3,
+                "kind": "XmlView",
+                "class_name": "android.view.ViewStub",
+                "simple_name": "ViewStub",
+                "res_id_name": "android:action_mode_bar_stub",
+                "source_layout_res": null,
+                "fragment_name": null,
+                "compose_source": null,
+                "text_preview": null,
+                "content_desc": null,
+                "transparent_bg": false,
+                "bounds": {
+                  "left": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0
+                },
+                "visible": false,
+                "properties": [],
+                "children": []
+              },
+              {
+                "node_id": 4,
+                "kind": "XmlView",
+                "class_name": "android.widget.FrameLayout",
+                "simple_name": "FrameLayout",
+                "res_id_name": "android:content",
+                "source_layout_res": "android:screen_simple",
+                "fragment_name": null,
+                "compose_source": null,
+                "text_preview": null,
+                "content_desc": null,
+                "transparent_bg": false,
+                "bounds": {
+                  "left": 0,
+                  "top": 24,
+                  "right": 320,
+                  "bottom": 640
+                },
+                "visible": true,
+                "properties": [],
+                "children": [
+                  {
+                    "node_id": 5,
+                    "kind": "XmlView",
+                    "class_name": "android.widget.ScrollView",
+                    "simple_name": "ScrollView",
+                    "res_id_name": "root_scroll",
+                    "source_layout_res": "activity_main",
+                    "fragment_name": null,
+                    "compose_source": null,
+                    "text_preview": null,
+                    "content_desc": null,
+                    "transparent_bg": false,
+                    "bounds": {
+                      "left": 0,
+                      "top": 24,
+                      "right": 320,
+                      "bottom": 640
+                    },
+                    "visible": true,
+                    "properties": [],
+                    "children": [
+                      {
+                        "node_id": 6,
+                        "kind": "XmlView",
+                        "class_name": "android.widget.LinearLayout",
+                        "simple_name": "LinearLayout",
+                        "res_id_name": "main_container",
+                        "source_layout_res": "activity_main",
+                        "fragment_name": null,
+                        "compose_source": null,
+                        "text_preview": null,
+                        "content_desc": null,
+                        "transparent_bg": false,
+                        "bounds": {
+                          "left": 0,
+                          "top": 24,
+                          "right": 320,
+                          "bottom": 866
+                        },
+                        "visible": true,
+                        "properties": [],
+                        "children": [
+                          {
+                            "node_id": 7,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "header_bar",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 68,
+                              "right": 300,
+                              "bottom": 121
+                            },
+                            "visible": true,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 8,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.LinearLayout",
+                                "simple_name": "LinearLayout",
+                                "res_id_name": null,
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": null,
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 20,
+                                  "top": 68,
+                                  "right": 248,
+                                  "bottom": 121
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": [
+                                  {
+                                    "node_id": 9,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": "tv_app_title",
+                                    "source_layout_res": "activity_main",
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "Aurora Studio",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 20,
+                                      "top": 68,
+                                      "right": 170,
+                                      "bottom": 101
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 10,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": "tv_app_subtitle",
+                                    "source_layout_res": "activity_main",
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "Sample Workspace · Design Tokens",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 20,
+                                      "top": 103,
+                                      "right": 226,
+                                      "bottom": 121
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "node_id": 11,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "badge_live",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "● LIVE",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 248,
+                                  "top": 81,
+                                  "right": 300,
+                                  "bottom": 107
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 12,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "metrics_row",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 383,
+                              "right": 300,
+                              "bottom": 479
+                            },
+                            "visible": true,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 13,
+                                "kind": "CustomView",
+                                "class_name": "com.example.inspectordemo.MetricCardView",
+                                "simple_name": "MetricCardView",
+                                "res_id_name": "metric_components",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": null,
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 20,
+                                  "top": 383,
+                                  "right": 154,
+                                  "bottom": 479
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": [
+                                  {
+                                    "node_id": 14,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "UI Components",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 34,
+                                      "top": 397,
+                                      "right": 140,
+                                      "bottom": 414
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 15,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "24",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 34,
+                                      "top": 418,
+                                      "right": 60,
+                                      "bottom": 448
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 16,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "All aligned to 4dp",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 34,
+                                      "top": 450,
+                                      "right": 120,
+                                      "bottom": 465
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "node_id": 17,
+                                "kind": "CustomView",
+                                "class_name": "com.example.inspectordemo.MetricCardView",
+                                "simple_name": "MetricCardView",
+                                "res_id_name": "metric_coverage",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": null,
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 166,
+                                  "top": 383,
+                                  "right": 300,
+                                  "bottom": 479
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": [
+                                  {
+                                    "node_id": 18,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "Token Coverage",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 180,
+                                      "top": 397,
+                                      "right": 286,
+                                      "bottom": 414
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 19,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "98%",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 180,
+                                      "top": 418,
+                                      "right": 222,
+                                      "bottom": 448
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 20,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": null,
+                                    "source_layout_res": null,
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "+4% this sprint",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 180,
+                                      "top": 450,
+                                      "right": 254,
+                                      "bottom": 465
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 21,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "chip_row",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 497,
+                              "right": 300,
+                              "bottom": 528
+                            },
+                            "visible": true,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 22,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "chip_all",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "All Tokens",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 20,
+                                  "top": 497,
+                                  "right": 103,
+                                  "bottom": 528
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 23,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "chip_spacing",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Spacing",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 111,
+                                  "top": 497,
+                                  "right": 183,
+                                  "bottom": 528
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 24,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "chip_typography",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Typography",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 191,
+                                  "top": 497,
+                                  "right": 284,
+                                  "bottom": 528
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 25,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "card_typography",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 544,
+                              "right": 300,
+                              "bottom": 634
+                            },
+                            "visible": true,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 26,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_typography_title",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Headline & Body Scale",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 560,
+                                  "right": 188,
+                                  "bottom": 581
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 27,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_typography_desc",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "24sp Display · 15sp Subtitle · 13sp Body…",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 585,
+                                  "right": 284,
+                                  "bottom": 618
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 28,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "card_spacing",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 646,
+                              "right": 300,
+                              "bottom": 736
+                            },
+                            "visible": false,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 29,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_spacing_title",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Card Padding & Margin Rules",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 662,
+                                  "right": 235,
+                                  "bottom": 683
+                                },
+                                "visible": false,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 30,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_spacing_desc",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "20dp screen inset · 16dp card padding · …",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 687,
+                                  "right": 284,
+                                  "bottom": 720
+                                },
+                                "visible": false,
+                                "properties": [],
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 31,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "card_contrast",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 748,
+                              "right": 300,
+                              "bottom": 838
+                            },
+                            "visible": false,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 32,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_contrast_title",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Surface & Accent Palette",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 764,
+                                  "right": 206,
+                                  "bottom": 785
+                                },
+                                "visible": false,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 33,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_card_contrast_desc",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "#0B1220 Canvas · #1E293B Surface · #38BD…",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 36,
+                                  "top": 789,
+                                  "right": 284,
+                                  "bottom": 822
+                                },
+                                "visible": false,
+                                "properties": [],
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "node_id": 34,
+                            "kind": "XmlView",
+                            "class_name": "android.widget.LinearLayout",
+                            "simple_name": "LinearLayout",
+                            "res_id_name": "hero_card",
+                            "source_layout_res": "activity_main",
+                            "fragment_name": null,
+                            "compose_source": null,
+                            "text_preview": null,
+                            "content_desc": null,
+                            "transparent_bg": false,
+                            "bounds": {
+                              "left": 20,
+                              "top": 141,
+                              "right": 300,
+                              "bottom": 367
+                            },
+                            "visible": true,
+                            "properties": [],
+                            "children": [
+                              {
+                                "node_id": 35,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_hero_eyebrow",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "DESIGN SPRINT #14",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 40,
+                                  "top": 161,
+                                  "right": 143,
+                                  "bottom": 176
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 36,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_hero_heading",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Mobile Layout & Spacing Kit",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 40,
+                                  "top": 182,
+                                  "right": 280,
+                                  "bottom": 234
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 37,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.TextView",
+                                "simple_name": "TextView",
+                                "res_id_name": "tv_hero_desc",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": "Inspect margins, typography, colors, and…",
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 40,
+                                  "top": 240,
+                                  "right": 280,
+                                  "bottom": 288
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": []
+                              },
+                              {
+                                "node_id": 38,
+                                "kind": "XmlView",
+                                "class_name": "android.widget.LinearLayout",
+                                "simple_name": "LinearLayout",
+                                "res_id_name": "hero_actions",
+                                "source_layout_res": "activity_main",
+                                "fragment_name": null,
+                                "compose_source": null,
+                                "text_preview": null,
+                                "content_desc": null,
+                                "transparent_bg": false,
+                                "bounds": {
+                                  "left": 40,
+                                  "top": 304,
+                                  "right": 280,
+                                  "bottom": 347
+                                },
+                                "visible": true,
+                                "properties": [],
+                                "children": [
+                                  {
+                                    "node_id": 39,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": "btn_primary_action",
+                                    "source_layout_res": "activity_main",
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "Apply Grid Preset",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 40,
+                                      "top": 304,
+                                      "right": 203,
+                                      "bottom": 347
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  },
+                                  {
+                                    "node_id": 40,
+                                    "kind": "XmlView",
+                                    "class_name": "android.widget.TextView",
+                                    "simple_name": "TextView",
+                                    "res_id_name": "btn_open_dialog",
+                                    "source_layout_res": "activity_main",
+                                    "fragment_name": null,
+                                    "compose_source": null,
+                                    "text_preview": "Dialog",
+                                    "content_desc": null,
+                                    "transparent_bg": false,
+                                    "bounds": {
+                                      "left": 213,
+                                      "top": 304,
+                                      "right": 280,
+                                      "bottom": 347
+                                    },
+                                    "visible": true,
+                                    "properties": [],
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": 41,
+            "kind": "XmlView",
+            "class_name": "android.view.View",
+            "simple_name": "View",
+            "res_id_name": "android:statusBarBackground",
+            "source_layout_res": null,
+            "fragment_name": null,
+            "compose_source": null,
+            "text_preview": null,
+            "content_desc": null,
+            "transparent_bg": false,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 320,
+              "bottom": 24
+            },
+            "visible": true,
+            "properties": [],
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}
