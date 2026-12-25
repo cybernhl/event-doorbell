@@ -1,0 +1,9 @@
+[package]
+name = "uiinspector-harness"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+inspector-adb = { path = "../upstream/crates/inspector-adb" }
+inspector-protocol = { path = "../upstream/crates/inspector-protocol" }
+serde_json = "1"
