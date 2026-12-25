@@ -6,10 +6,12 @@ name: uiinspector-emu-test
 on:
   push:
     branches: [uiinspector-emu-test]
+    paths-ignore:
+      - 'uiinspector-results/**'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   UPSTREAM_REPO: valiantyan/Android-UIInspector
@@ -83,3 +85,18 @@ jobs:
           name: uiinspector-trial-result
           path: out/
           if-no-files-found: warn
+
+      - name: Commit results back to branch
+        if: always()
+        run: |
+          mkdir -p uiinspector-results
+          cp -r out/* uiinspector-results/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uiinspector-results || true
+          if git diff --cached --quiet; then
+            echo "no results to commit"
+          else
+            git commit -m "[skip ci] uiinspector trial results (run ${{ github.run_id }})"
+            git push origin HEAD:uiinspector-emu-test
+          fi
