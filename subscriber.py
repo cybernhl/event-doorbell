@@ -16,8 +16,22 @@ from ping_common import verify_ping
 
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), "config.json")))
 QUEUE = CFG["queue"]
+STATUS = os.path.join(os.path.dirname(QUEUE), "status.json")
 os.makedirs(os.path.dirname(QUEUE), exist_ok=True)
 LOCK = threading.Lock()
+
+
+def write_heartbeat(connected):
+    """Local heartbeat file the hook watches (stale >30s = listener dead)."""
+    try:
+        tmp = STATUS + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"updated_at": int(time.time()),
+                       "connected": bool(connected),
+                       "pid": os.getpid()}, f)
+        os.replace(tmp, STATUS)
+    except OSError:
+        pass
 
 
 def sd_notify(state):
@@ -83,6 +97,7 @@ def main():
     disconnected_since = None
     while True:
         sd_notify("WATCHDOG=1")
+        write_heartbeat(client.is_connected())
         if client.is_connected():
             disconnected_since = None
         elif time.time() - started < 150:
