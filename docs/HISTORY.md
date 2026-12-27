@@ -32,3 +32,13 @@
 - pending/acked 狀態機完整套用與端到端驗證。
 - outbox canonical script 消除核准重問。
 - watchdog 降頻為 hook 後備（偵測 hook 停跑並繞過處理 queue）。
+
+## 完整敘事：修了還是停，怎麼一步步穩下來
+
+1. **第一版以為 systemd 保活就夠**（Restart=always）。VM 更換把 /etc unit 整個抹掉，服務不存在，保活無從保起——#7–#10 漏接 95 分鐘。教訓：self-heal 寫在 hook 裡，hook 停跑就沒人修，看守者不能跟被看守者同生共死。
+2. **加 watchdog 排程被動檢查**（2 分鐘）。抓得到 VM 更換，但 #11 連線靜默斷開時 process 活著、檢查全綠，ping 照樣漏。教訓：「process 活著」是假訊號，要看連線狀態與時間戳。
+3. **訂閱端自癒**：on_disconnect log、keepalive 30 秒、斷線 >90 秒自退由 systemd 重啟。連線層穩了，但 #17 worker 執行逾時 10 分鐘、seen-on-decrypt 無 pending 狀態，任務解密後靜默消失，後面 #18/#19 被序列化擋住。教訓：執行端也要狀態機，解密不等於完成。
+4. **六項修復提案**（ack-first、pending/acked、喚醒掃未 ack、被動警示、分段時間戳、worker 不做長研究）：ack-first 與掃未 ack 先寫入 hook 指令，狀態機本體待完整套用。#21 證明只寫指令不夠——ack 仍漏送一次。
+5. **Sit 給 Telegram long-polling POC 參考**（2026-12-27）：借其恢復偵測邏輯——heartbeat 時間戳 + desired_state 開關 + bootstrap 重裝。訂閱端每 10 秒寫 status.json，hook 每 5 秒查，stale >30 秒喚醒 agent 恢復，120 秒冷卻。模擬 59 秒恢復，真實 VM 更換五次皆自動恢復。監控從「2 分鐘排程猜」變成「30 秒心跳證據」。
+6. **核准卡重問**（#21/#22）：SSH key 與 Secrets 都通，卡在本機指令核准綁寫法，worker 換寫法就重問、逾時卡鏈。修法：outbox 操作固定成 canonical script `outbox.sh`（sync/push 兩種固定指令形狀），2026-12-27 實測連跑兩次 sync 無核准卡、結果正確。hook 指令同步改為只准用 outbox.sh。
+7. **現在的穩定形狀**：heartbeat 主力偵測（30 秒）、watchdog 後備查 hook 本身、每日 23:59 稽核把關、ack-first、canonical script 消核准重問。未完：pending/acked 狀態機完整套用後，才算 seen≠acked 的根治。
