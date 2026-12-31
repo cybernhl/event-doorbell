@@ -42,3 +42,8 @@
 5. **Sit 給 Telegram long-polling POC 參考**（2026-12-27）：借其恢復偵測邏輯——heartbeat 時間戳 + desired_state 開關 + bootstrap 重裝。訂閱端每 10 秒寫 status.json，hook 每 5 秒查，stale >30 秒喚醒 agent 恢復，120 秒冷卻。模擬 59 秒恢復，真實 VM 更換五次皆自動恢復。監控從「2 分鐘排程猜」變成「30 秒心跳證據」。
 6. **核准卡重問**（#21/#22）：SSH key 與 Secrets 都通，卡在本機指令核准綁寫法，worker 換寫法就重問、逾時卡鏈。修法：outbox 操作固定成 canonical script `outbox.sh`（sync/push 兩種固定指令形狀），2026-12-27 實測連跑兩次 sync 無核准卡、結果正確。hook 指令同步改為只准用 outbox.sh。
 7. **現在的穩定形狀**：heartbeat 主力偵測（30 秒）、watchdog 後備查 hook 本身、每日 23:59 稽核把關、ack-first、canonical script 消核准重問。未完：pending/acked 狀態機完整套用後，才算 seen≠acked 的根治。
+
+## 2026-12-31：MQTT 5 session expiry 與週報
+- 實測 broker.emqx.io 接受 MQTT 5 Session Expiry Interval 3600 秒請求：離線 390 秒、期間 publish QoS1、重連 session_present=true 且送達，CONNACK 未宣告縮短。訂閱端改 MQTT 5 + clean_start=False + expiry 3600，例行約 12 分鐘 VM 更換離線改為排隊等重連。
+- 離線回報改週報（週一 09:00），watchdog 15→30 分鐘備援，即時回報只限修復失敗/漏件/離線 >60 分鐘/hook 停跑/用量達上限。
+- 經驗彙整 `docs/doorbell-lessons-for-muses.md`，Sit 指示經 issue 發給 muse-signin-book 所有 Muse 自查配置（23b536b #34、24e1240 #32/#33 未 ack 為觸發點）。

@@ -11,6 +11,8 @@ import threading
 import time
 
 import paho.mqtt.client as mqtt
+from paho.mqtt.packettypes import PacketTypes
+from paho.mqtt.properties import Properties
 
 from ping_common import verify_ping
 
@@ -50,7 +52,9 @@ def sd_notify(state):
 
 
 def on_connect(client, userdata, flags, reason_code, properties=None):
-    print(f"connected rc={reason_code}", flush=True)
+    granted = getattr(properties, "SessionExpiryInterval", None) if properties else None
+    print(f"connected rc={reason_code} session_present={flags.session_present} "
+          f"granted_session_expiry={granted}", flush=True)
     client.subscribe(CFG["topic"], qos=1)
     sd_notify("READY=1")
 
@@ -74,20 +78,28 @@ def main():
     client = mqtt.Client(
         mqtt.CallbackAPIVersion.VERSION2,
         client_id=CFG["client_id"],
-        clean_session=False,
+        protocol=mqtt.MQTTv5,
     )
     client.tls_set()
     client.on_connect = on_connect
     client.on_disconnect = on_disconnect
     client.on_message = on_message
-    # EMQX public broker keeps a persistent session only ~5 minutes after
-    # disconnect; queued QoS1 pings die with it. Every retry delay here is
-    # spent from that budget, so keep them short.
+    # EMQX free public broker default session expiry is ~5 minutes, shorter
+    # than a typical VM-replacement offline window (~12 min median), so
+    # queued QoS1 pings died with the session. MQTT 5 lets the client
+    # request a longer Session Expiry Interval; measured 2026-12-31 on
+    # broker.emqx.io: requesting 3600s, a QoS1 message published after
+    # 390s offline was delivered on reconnect (session_present=true, no
+    # CONNACK shortening declared). Request 1 hour so routine offline
+    # windows queue instead of losing the ping. Retry delays stay short.
     client.reconnect_delay_set(min_delay=2, max_delay=15)
     # Direct-TCP approval on Muse may hold the first connection a while;
     # paho's default 5s connect timeout is too short for that.
     client._connect_timeout = 120
-    client.connect_async(CFG["broker"], int(CFG["port"]), keepalive=30)
+    connect_props = Properties(PacketTypes.CONNECT)
+    connect_props.SessionExpiryInterval = 3600
+    client.connect_async(CFG["broker"], int(CFG["port"]), keepalive=30,
+                         clean_start=False, properties=connect_props)
     client.loop_start()
     # Watchdog heartbeat: if this process hangs, systemd (WatchdogSec)
     # kills and restarts it. Restart=always covers crashes.
