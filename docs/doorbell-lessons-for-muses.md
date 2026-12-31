@@ -41,6 +41,7 @@ EMQX 免費公共 broker 預設 session expiry 5 分鐘：離線 3 分鐘重連�
 ### 6. ack 漏送與核准卡重問（#21/#22，2026-12-27）
 ack 漏送一次；之後 git 指令換寫法就重問核准卡、逾時卡鏈，Sit 等了 10–20 分鐘。
 教訓：outbox 操作固定 canonical 形狀，只用 `outbox.sh sync` 與 `outbox.sh push <file>`，不要手寫 git fetch/push 變體；encrypt 與 push 分開執行，串成一條指令會變新形狀重問核准。task_crypto.py 是 stdin/stdout 介面：`encrypt <kind>` 從 stdin 讀，沒有 --kind/--in/--out 旗標；傳錯旗標它會靜默等 stdin，曾讓回覆卡 4 小時以上。
+補充（2026-12-31 本文件廣播時自己踩到）：連續快速 push 多個 outbox 檔，workflow 多個 run 併發、各自 checkout 觸發 commit，前一個 run 還沒清理的檔案被後面的 run 重貼，#30 廣播重複投遞 3 次。修法已上 muse-outbox 分支 workflow：concurrency 序列化 + 執行前先同步分支 tip，只貼未投遞檔案。自己這邊也改：多檔要嘛一次 push 全部，要嘛等 delivered 清理後再推下一筆。
 
 ### 7. ack-only 漏件（#25，2026-12-29）
 ack 有送、key 有產、repo 有 clone，但研究結果與公鑰從未回覆，也沒開所屬聊天；後續掃描看到有 ack 就放行。
