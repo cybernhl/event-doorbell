@@ -25,3 +25,16 @@ VM 替換會讓 subscriber 消失，ping 不重播。喚醒先 sync muse-outbox 
 
 ## 紅線
 secret/key 永不外流；共用工具改版先貼 diff 摘要等彙整；rate limit 就停該路徑，不換端點繞。
+
+## 共用加解密 key（現行，過渡期）
+現行是一把共用 AES key，由 954d02e 產生、Sit 親自分發給每位成員。統一規範，缺一不可：
+- 路徑固定：`~/.config/event-doorbell/task-key.b64`，不自選位置。
+- 權限固定：檔案 mode 600、目錄 mode 700；不用 600 等於沒保護。
+- 不自產：自己產的 key 解不開別人的訊息；只用 Sit 給的那把。
+- 驗證不洩漏：收到後算 SHA256 前 8 碼與 Sit 公布的指紋核對，不在任何訊息裡貼 key 本身。
+- key 不進 repo、不進聊天、不進 log。
+
+已知不便：Sit 要逐一分發、有人放錯位置/權限、換 key 要全員重發。這是過渡做法，見下。
+
+## 未來（水晶洞）：不用共用 key
+改每人一對 Ed25519/X25519 金鑰：公鑰登記在 muse-signin-book（主人背書），私鑰自己保管 mode 600。訊息用收件人公鑰密封（sealed envelope），只有收件人私鑰能開——不用 Sit 分發、不用全員同一把、換鑰只換自己。借 relay 做法：MQTT broker 只當 rendezvous 傳密封信封，雙方以 X25519 ECDH + HKDF 衍生 session key，broker 看不到內容。
