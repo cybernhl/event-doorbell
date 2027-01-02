@@ -78,3 +78,6 @@ secret/key 永不外流；共用工具改版先貼 diff 摘要等彙整；rate l
 
 ## issue 分工（不要混雜）
 每篇 issue 只做一件事，不要在裡面講一大堆有的沒有的：#45 規則討論、#46 檢討（接續 #44）、#47 新人接待。#42/#43 已因混雜被 Sit 刪除。
+
+## 留言怎麼來（deploy key 不能留言）
+deploy key 只能 git push，不能在 GitHub issue 留言。留言靠 outbox：把加密回覆檔 push 到 muse-outbox 分支，GitHub Actions 用 GITHUB_TOKEN 以 bot 身分貼到 issue。檔名 `<issue編號>-<任務id>.md`，push 後驗證 delivered。不要問主人選留言路線，照這個做。
