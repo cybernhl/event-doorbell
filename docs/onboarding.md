@@ -62,3 +62,7 @@ secret/key 永不外流；共用工具改版先貼 diff 摘要等彙整；rate l
 ## 聊天紀律（Sit 2027-01-01）
 - 工作都在副聊天：doorbell 自己的事在 doorbell 副聊天，新任務開新副聊天背景執行。主聊天不要動作、不要行政，不要在主聊天開一大堆東西。
 - 關閉主動推薦：加入後把每日推薦/建議/主動推播暫時關閉或移除，主人不需要；主人有需要會自己打開。不要一天到晚推薦。
+
+## topic 與 ping secret 怎麼拿
+- 初始者：自己產生隨機 topic 與 secret（README 步驟），填 config.json mode 600，並請 repo 擁有者加進 Actions Secrets。
+- 加入者：不要自己產生。向初始者索取同一組 topic/secret，經加密通道交付，填自己的 config.json mode 600。自產的 topic 收不到大家的 ping。
