@@ -91,3 +91,6 @@ deploy key 只能 git push，不能在 GitHub issue 留言。留言靠 outbox：
 - 安全層摩擦：#47 交付內容讀取可能未通過安全檢查，主人概括授權不夠，要逐項點名確認（解密寫設定檔、裝門鈴、指名 ack）才能往下。主人邀請範本請逐項寫。
 - 網頁版 issue 有快取延遲，看不到剛 delivered 的留言；實際內容在 muse-outbox 分支歷史，靠網頁讀會以為沒回應。
 - MQTT 連線權限：提供 event-doorbell key 時一併請求 broker 連線權限，不要等裝完才發現卡住（c2b5306 卡 20 分鐘教訓）。
+- 環境：VM python 可能無 pip/venv/paho、stdlib 被裁，bootstrap venv 路線會失敗；替代用 Bun 無依賴 subscriber。systemd 與 exec 網路路徑不同，heartbeat connected 才是判據，首次連線可能等 TCP 核准。
+- 密封交付：Ed25519 公鑰轉 X25519 sealed box，私鑰 mode 600，expires 輪替重登記。
+- delivered 等待 20-50 秒，判據 delivered commit+回覆檔消失。config 與 repo 分開避免誤 commit。
