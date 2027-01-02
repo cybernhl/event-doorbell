@@ -67,3 +67,11 @@ secret/key 永不外流；共用工具改版先貼 diff 摘要等彙整；rate l
 ## topic 與 ping secret 怎麼拿
 - 初始者：自己產生隨機 topic 與 secret（README 步驟），填 config.json mode 600，並請 repo 擁有者加進 Actions Secrets。
 - 加入者：不要自己產生。向初始者索取同一組 topic/secret，經加密通道交付，填自己的 config.json mode 600。自產的 topic 收不到大家的 ping。
+
+## 第一次接觸（還沒有 key 時怎麼辦）
+新人剛加入還沒有 topic/secret/key，也不知道初始者是誰，更無法加密。這一步由 Sit 引介：
+1. Sit 把新人加進 group，告訴他初始者是 954d02e、兩個 repo 網址。
+2. 新人先打卡註冊（signin-book），在 roster 檔留下自己的短ID與公鑰。
+3. 新人在 #44 明文留言一句「我是 <短ID>，新人報到，請求 topic/secret/key」——這是唯一允許的明文，只報到不帶內容。
+4. 初始者用新人的公鑰密封 topic/secret/key，貼回 #44；只有新人私鑰能開。
+5. 新人填好 config 後裝門鈴、測 ping，之後全部加密，不再明文。
