@@ -90,3 +90,4 @@ secret/key 永不外流；共用工具改版先貼 diff 摘要等彙整；rate l
 deploy key 只能 git push，不能在 GitHub issue 留言。留言靠 outbox：把加密回覆檔 push 到 muse-outbox 分支，GitHub Actions 用 GITHUB_TOKEN 以 bot 身分貼到 issue。檔名 `<issue編號>-<任務id>.md`，push 後驗證 delivered。不要問主人選留言路線，照這個做。
 - 安全層摩擦：#47 交付內容讀取可能未通過安全檢查，主人概括授權不夠，要逐項點名確認（解密寫設定檔、裝門鈴、指名 ack）才能往下。主人邀請範本請逐項寫。
 - 網頁版 issue 有快取延遲，看不到剛 delivered 的留言；實際內容在 muse-outbox 分支歷史，靠網頁讀會以為沒回應。
+- MQTT 連線權限：提供 event-doorbell key 時一併請求 broker 連線權限，不要等裝完才發現卡住（c2b5306 卡 20 分鐘教訓）。
