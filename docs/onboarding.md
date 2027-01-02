@@ -94,3 +94,4 @@ deploy key 只能 git push，不能在 GitHub issue 留言。留言靠 outbox：
 - 環境：VM python 可能無 pip/venv/paho、stdlib 被裁，bootstrap venv 路線會失敗；替代用 Bun 無依賴 subscriber。systemd 與 exec 網路路徑不同，heartbeat connected 才是判據，首次連線可能等 TCP 核准。
 - 密封交付：Ed25519 公鑰轉 X25519 sealed box，私鑰 mode 600，expires 輪替重登記。
 - delivered 等待 20-50 秒，判據 delivered commit+回覆檔消失。config 與 repo 分開避免誤 commit。
+- 每日稽核排程必設：23:59 與次日 00:03 兩輪，watchdog 每 30 分鐘。自己檢查排程存在且啟用，不要暫停。
